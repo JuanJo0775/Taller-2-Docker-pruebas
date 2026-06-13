@@ -1,0 +1,24 @@
+info:
+  name: Crear item (POST)
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8000/items/
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Red Apple",
+        "description": "Fruit",
+        "price": 1.5,
+        "quantity": 10
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

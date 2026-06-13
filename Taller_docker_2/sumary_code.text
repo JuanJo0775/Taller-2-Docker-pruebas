@@ -1,0 +1,260 @@
+PS F:\uni\5 Quinto semestre\Pruebas\Tercer corte\Taller_docker_2> docker build -t mi-app:v1 .
+[+] Building 25.5s (11/11) FINISHED                                                                                                              docker:desktop-linux
+ => [internal] load build definition from Dockerfile                                                                                                             0.1s
+ => => transferring dockerfile: 242B                                                                                                                             0.0s
+ => [internal] load metadata for docker.io/library/python:3.11-slim                                                                                              2.6s
+ => [auth] library/python:pull token for registry-1.docker.io                                                                                                    0.0s
+ => [internal] load .dockerignore                                                                                                                                0.0s
+ => => transferring context: 2B                                                                                                                                  0.0s
+ => [internal] load build context                                                                                                                                0.0s
+ => => transferring context: 12.62kB                                                                                                                             0.0s
+ => [1/5] FROM docker.io/library/python:3.11-slim@sha256:f9fa7f851e38bfb19c9de3afbc4b86ae7176ea7aaf94535c31df5458d5849457                                        7.3s
+ => => resolve docker.io/library/python:3.11-slim@sha256:f9fa7f851e38bfb19c9de3afbc4b86ae7176ea7aaf94535c31df5458d5849457                                        0.0s
+ => => sha256:3250ea7ceadc1e9a40a2d832082ee8fe68631ef9c9bf7bd5447fbcff9f527439 250B / 250B                                                                       0.1s
+ => => sha256:8c471a93fc525f2012a1d483a12540ba9df9189f0bfe12238f74273aa72590a7 1.29MB / 1.29MB                                                                   0.4s
+ => => sha256:8bd2cf7d3f6acc894d6ab00affeb6abf779933fa982aec49b9a4ebea322b7fbb 14.36MB / 14.36MB                                                                 2.4s
+ => => sha256:72c03230f1363a3fb61d2f98504cf168bad3fe22f511ad2005dc021515d7ce97 29.79MB / 29.79MB                                                                 4.7s
+ => => extracting sha256:72c03230f1363a3fb61d2f98504cf168bad3fe22f511ad2005dc021515d7ce97                                                                        1.1s
+ => => extracting sha256:8c471a93fc525f2012a1d483a12540ba9df9189f0bfe12238f74273aa72590a7                                                                        0.1s
+ => => extracting sha256:8bd2cf7d3f6acc894d6ab00affeb6abf779933fa982aec49b9a4ebea322b7fbb                                                                        1.2s
+ => => extracting sha256:3250ea7ceadc1e9a40a2d832082ee8fe68631ef9c9bf7bd5447fbcff9f527439                                                                        0.0s
+ => [2/5] WORKDIR /app                                                                                                                                           0.8s
+ => [3/5] COPY requirements.txt .                                                                                                                                0.1s
+ => [4/5] RUN pip install --no-cache-dir -r requirements.txt                                                                                                    11.4s
+ => [5/5] COPY . .                                                                                                                                               0.1s 
+ => exporting to image                                                                                                                                           2.7s 
+ => => exporting layers                                                                                                                                          1.7s 
+ => => exporting manifest sha256:0925e7e23ce08a9c8cd26296754d3be5b07203a627a36409cf296c053b49469a                                                                0.0s 
+ => => exporting config sha256:417b662ac701f96cd108c452153472449bfd6c49db9e266ec81c57b5d4293445                                                                  0.0s 
+ => => exporting attestation manifest sha256:094333d3cac162a2e11dc80df09a580d93c3140f2e10a77260cd22fdf061ba09                                                    0.1s 
+ => => exporting manifest list sha256:b2768dabb56df9392e57e344ea5117fbb96c76c9521c34b0567662883ba8a981                                                           0.0s
+ => => naming to docker.io/library/mi-app:v1                                                                                                                     0.0s
+ => => unpacking to docker.io/library/mi-app:v1                                                                                                                  0.6s
+PS F:\uni\5 Quinto semestre\Pruebas\Tercer corte\Taller_docker_2> docker images
+                                                                                                                                                  i Info →   U  In Use
+IMAGE       ID             DISK USAGE   CONTENT SIZE   EXTRA
+mi-app:v1   b2768dabb56d        243MB         58.3MB        
+PS F:\uni\5 Quinto semestre\Pruebas\Tercer corte\Taller_docker_2> docker compose up -d
+time="2026-06-12T19:03:01-05:00" level=warning msg="F:\\uni\\5 Quinto semestre\\Pruebas\\Tercer corte\\Taller_docker_2\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+[+] up 11/11
+ ✔ Image mongo:7.0 Pulled                                                                                                                                        34.0s
+#1 [internal] load local bake definitions
+#1 reading from stdin 589B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 242B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.11-slim@sha256:f9fa7f851e38bfb19c9de3afbc4b86ae7176ea7aaf94535c31df5458d5849457
+#5 resolve docker.io/library/python:3.11-slim@sha256:f9fa7f851e38bfb19c9de3afbc4b86ae7176ea7aaf94535c31df5458d5849457 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 125.60kB 0.1s done
+#6 DONE 0.1s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [3/5] COPY requirements.txt .
+#8 CACHED
+
+#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 DONE 0.3s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.2s done
+#11 exporting manifest sha256:c799b7d1fc66cb390c49401b30381fed7cc1a22d97eeb30b709a058d306f2e4f 0.0s done
+#11 exporting config sha256:bb1c5ff2aa758be94cedb402c0d7372cf88f2e34b8e0c220129cc0f2597add99 0.0s done
+#11 exporting attestation manifest sha256:f4f9b2c62321ae39536aae79d27f56c65e75bb43892260bb5b5dc6b41d6eaa7c 0.1s done
+#11 exporting manifest list sha256:cce8e6f2e3e1fe337989d6e6dfef55326061cd30d5a411cbbdd7f5c67ec55bc0
+#11 exporting manifest list sha256:cce8e6f2e3e1fe337989d6e6dfef55326061cd30d5a411cbbdd7f5c67ec55bc0 0.0s done
+#11 naming to docker.io/library/taller_docker_2-app:latest done
+#11 unpacking to docker.io/library/taller_docker_2-app:latest 0.1s done
+#11 DONE 0.4s
+
+[+] up 16/16g provenance for metadata file
+ ✔ Image mongo:7.0                     Pulled                                                                                                                    34.0s
+ ✔ Image taller_docker_2-app           Built                                                                                                                      2.8s
+ ✔ Network taller_docker_2_default     Created                                                                                                                    0.2s
+ ✔ Volume taller_docker_2_mongodb_data Created                                                                                                                    0.0s
+ ✔ Container taller_mongodb            Healthy                                                                                                                    7.9s
+ ✔ Container taller_app                Started                                                                                                                    8.0s
+
+What's next:
+    Filter, search, and stream logs from all your Compose services
+    in one place with Docker Desktop's Logs view. docker-desktop://dashboard/logs?appId=taller_docker_2
+PS F:\uni\5 Quinto semestre\Pruebas\Tercer corte\Taller_docker_2> docker compose up -d
+time="2026-06-12T19:04:12-05:00" level=warning msg="F:\\uni\\5 Quinto semestre\\Pruebas\\Tercer corte\\Taller_docker_2\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+[+] up 2/2
+ ✔ Container taller_mongodb Healthy                                                                                                                               0.5s
+ ✔ Container taller_app     Running                                                                                                                               0.0s
+
+What's next:
+    Filter, search, and stream logs from all your Compose services
+    in one place with Docker Desktop's Logs view. docker-desktop://dashboard/logs?appId=taller_docker_2
+PS F:\uni\5 Quinto semestre\Pruebas\Tercer corte\Taller_docker_2> docker compose ps
+time="2026-06-12T19:06:44-05:00" level=warning msg="F:\\uni\\5 Quinto semestre\\Pruebas\\Tercer corte\\Taller_docker_2\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+NAME             IMAGE                 COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+taller_app       taller_docker_2-app   "uvicorn main:app --…"   app       3 minutes ago   Up 2 minutes             0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+taller_mongodb   mongo:7.0             "docker-entrypoint.s…"   mongodb   3 minutes ago   Up 3 minutes (healthy)   0.0.0.0:27017->27017/tcp, [::]:27017->27017/tcp
+PS F:\uni\5 Quinto semestre\Pruebas\Tercer corte\Taller_docker_2> docker compose exec app pytest -v
+time="2026-06-12T19:07:30-05:00" level=warning msg="F:\\uni\\5 Quinto semestre\\Pruebas\\Tercer corte\\Taller_docker_2\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+======================================================================== test session starts =========================================================================
+platform linux -- Python 3.11.15, pytest-7.4.4, pluggy-1.6.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /app
+plugins: anyio-4.13.0, asyncio-0.23.3
+asyncio: mode=Mode.STRICT
+collected 8 items                                                                                                                                                    
+
+test_main.py::test_create_item PASSED                                                                                                                          [ 12%]
+test_main.py::test_list_items PASSED                                                                                                                           [ 25%]
+test_main.py::test_get_item PASSED                                                                                                                             [ 37%]
+test_main.py::test_update_item PASSED                                                                                                                          [ 50%]
+test_main.py::test_delete_item PASSED                                                                                                                          [ 62%]
+test_main.py::test_get_nonexistent_item PASSED                                                                                                                 [ 75%]
+test_main.py::test_invalid_item_id PASSED                                                                                                                      [ 87%]
+test_main.py::test_search_items_by_name PASSED                                                                                                                 [100%]
+
+========================================================================== warnings summary ==========================================================================
+../usr/local/lib/python3.11/site-packages/pydantic/_internal/_config.py:271
+  /usr/local/lib/python3.11/site-packages/pydantic/_internal/_config.py:271: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.5/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================================================== 8 passed, 1 warning in 1.04s ====================================================================
+PS F:\uni\5 Quinto semestre\Pruebas\Tercer corte\Taller_docker_2> docker compose run --rm app pytest -v
+time="2026-06-12T19:07:56-05:00" level=warning msg="F:\\uni\\5 Quinto semestre\\Pruebas\\Tercer corte\\Taller_docker_2\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+[+]  1/1t 1/11
+ ✔ Container taller_mongodb Running                                                                                                                               0.0s
+Container taller_mongodb Waiting 
+Container taller_mongodb Healthy 
+Container taller_docker_2-app-run-488360883821 Creating 
+Container taller_docker_2-app-run-488360883821 Created 
+======================================================================== test session starts =========================================================================
+platform linux -- Python 3.11.15, pytest-7.4.4, pluggy-1.6.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /app
+plugins: anyio-4.13.0, asyncio-0.23.3
+asyncio: mode=Mode.STRICT
+collected 8 items                                                                                                                                                    
+
+test_main.py::test_create_item PASSED                                                                                                                          [ 12%]
+test_main.py::test_list_items PASSED                                                                                                                           [ 25%]
+test_main.py::test_get_item PASSED                                                                                                                             [ 37%]
+test_main.py::test_update_item PASSED                                                                                                                          [ 50%]
+test_main.py::test_delete_item PASSED                                                                                                                          [ 62%]
+test_main.py::test_get_nonexistent_item PASSED                                                                                                                 [ 75%]
+test_main.py::test_invalid_item_id PASSED                                                                                                                      [ 87%]
+test_main.py::test_search_items_by_name PASSED                                                                                                                 [100%]
+
+========================================================================== warnings summary ==========================================================================
+../usr/local/lib/python3.11/site-packages/pydantic/_internal/_config.py:271
+  /usr/local/lib/python3.11/site-packages/pydantic/_internal/_config.py:271: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.5/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================================================== 8 passed, 1 warning in 0.80s ====================================================================
+PS F:\uni\5 Quinto semestre\Pruebas\Tercer corte\Taller_docker_2> docker compose up -d --build app
+time="2026-06-12T19:08:34-05:00" level=warning msg="F:\\uni\\5 Quinto semestre\\Pruebas\\Tercer corte\\Taller_docker_2\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+#1 [internal] load local bake definitions
+#1 reading from stdin 589B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 242B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 1.5s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/python:3.11-slim@sha256:f9fa7f851e38bfb19c9de3afbc4b86ae7176ea7aaf94535c31df5458d5849457
+#6 resolve docker.io/library/python:3.11-slim@sha256:f9fa7f851e38bfb19c9de3afbc4b86ae7176ea7aaf94535c31df5458d5849457 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 539.48kB 0.1s done
+#7 DONE 0.1s
+
+#8 [2/5] WORKDIR /app
+#8 CACHED
+
+#9 [3/5] COPY requirements.txt .
+#9 CACHED
+
+#10 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#10 CACHED
+
+#11 [5/5] COPY . .
+#11 DONE 0.0s
+
+#12 exporting to image
+#12 exporting layers 0.1s done
+#12 exporting manifest sha256:5a4da30feb995c414feb2aac437755f96e5bab7d9a305b73bc2f9e9907f7103d 0.0s done
+#12 exporting config sha256:d1393534ca99618a0da353b3c98663fd44788eafae794594f72a3131eb86b8e9 0.0s done
+#12 exporting attestation manifest sha256:b3b77cadb3e3e8f3a330f4fa1b674f48bcc57efcc2a0539c31a0caa0482473ce 0.0s done
+#12 exporting manifest list sha256:a0f5d8f090ed2111fd0c5e88e347f4587abf88fcc124c51cedfa1934abe849cb 0.0s done
+#12 naming to docker.io/library/taller_docker_2-app:latest done
+#12 unpacking to docker.io/library/taller_docker_2-app:latest 0.1s done
+#12 DONE 0.3s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+[+] up 3/3
+ ✔ Image taller_docker_2-app Built                                                                                                                                2.8s
+ ✔ Container taller_mongodb  Healthy                                                                                                                              1.6s
+ ✔ Container taller_app      Started                                                                                                                              1.9s
+
+What's next:
+    Filter, search, and stream logs from all your Compose services
+    in one place with Docker Desktop's Logs view. docker-desktop://dashboard/logs?appId=taller_docker_2
+PS F:\uni\5 Quinto semestre\Pruebas\Tercer corte\Taller_docker_2> docker compose exec app pytest -v
+time="2026-06-12T19:08:57-05:00" level=warning msg="F:\\uni\\5 Quinto semestre\\Pruebas\\Tercer corte\\Taller_docker_2\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+======================================================================== test session starts =========================================================================
+platform linux -- Python 3.11.15, pytest-7.4.4, pluggy-1.6.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /app
+plugins: anyio-4.13.0, asyncio-0.23.3
+asyncio: mode=Mode.STRICT
+collected 8 items                                                                                                                                                    
+
+test_main.py::test_create_item PASSED                                                                                                                          [ 12%]
+test_main.py::test_list_items PASSED                                                                                                                           [ 25%]
+test_main.py::test_get_item PASSED                                                                                                                             [ 37%]
+test_main.py::test_update_item PASSED                                                                                                                          [ 50%]
+test_main.py::test_delete_item PASSED                                                                                                                          [ 62%]
+test_main.py::test_get_nonexistent_item PASSED                                                                                                                 [ 75%]
+test_main.py::test_invalid_item_id PASSED                                                                                                                      [ 87%]
+test_main.py::test_search_items_by_name PASSED                                                                                                                 [100%]
+
+========================================================================== warnings summary ==========================================================================
+../usr/local/lib/python3.11/site-packages/pydantic/_internal/_config.py:271
+  /usr/local/lib/python3.11/site-packages/pydantic/_internal/_config.py:271: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.5/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================================================== 8 passed, 1 warning in 0.91s ====================================================================
+PS F:\uni\5 Quinto semestre\Pruebas\Tercer corte\Taller_docker_2> 
